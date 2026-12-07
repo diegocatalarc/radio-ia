@@ -67,10 +67,10 @@ def test_invented_number_retries_with_feedback():
     assert "999" in llm.prompts[1]
 
 
-def test_invented_number_twice_raises_editor_error():
+def test_invented_number_three_times_raises_editor_error():
     bad = good("Subió 999 por ciento.")
     with pytest.raises(EditorError, match="999"):
-        write_scenes(briefing(), week(), FakeLlm(bad, bad), "m")
+        write_scenes(briefing(), week(), FakeLlm(bad, bad, bad), "m")
 
 
 def test_scene_error_retries_once():
@@ -79,9 +79,9 @@ def test_scene_error_retries_once():
     assert "JSON" in llm.prompts[1]
 
 
-def test_scene_error_twice_raises_editor_error():
+def test_scene_error_three_times_raises_editor_error():
     with pytest.raises(EditorError):
-        write_scenes(briefing(), week(), FakeLlm("x", "y"), "m")
+        write_scenes(briefing(), week(), FakeLlm("x", "y", "z"), "m")
 
 
 def test_figure_from_daily_script_is_allowed():
@@ -105,9 +105,9 @@ def test_repeated_scenes_retry_with_feedback():
     assert "s2" in llm.prompts[1] and "s3" in llm.prompts[1] and "repite" in llm.prompts[1]
 
 
-def test_repeated_scenes_twice_raises_editor_error():
+def test_repeated_scenes_three_times_raises_editor_error():
     with pytest.raises(EditorError, match="repit"):
-        write_scenes(briefing(), week(), FakeLlm(with_repeat(), with_repeat()), "m")
+        write_scenes(briefing(), week(), FakeLlm(with_repeat(), with_repeat(), with_repeat()), "m")
 
 
 def test_prompt_tells_not_to_repeat_and_includes_previous_weeks_and_arc():
@@ -119,3 +119,14 @@ def test_prompt_tells_not_to_repeat_and_includes_previous_weeks_and_arc():
     p = llm.prompts[0]
     assert "Tesis vieja" in p and "lunes: renuncia; jueves: regreso" in p
     assert "no repitas" in p.lower()
+
+
+def test_minor_scene_problems_are_repaired_without_retry():
+    """Los dos fallos reales del video semanal (29-nov y 6-dic) ya no tumban el guion."""
+    d = json.loads(good())
+    d["scenes"][1].update(kind="cifra", value="42 millones de dólares")   # value > 10 caracteres
+    d["scenes"].insert(3, {"id": "s9", "kind": "titular", "narration": "", "on_screen": "x"})  # sin narración
+    llm = FakeLlm(json.dumps(d))
+    s = write_scenes(briefing(), week(), llm, "m")
+    assert len(llm.prompts) == 1
+    assert s.scenes[1].kind == "tarjeta" and "s9" not in [x.id for x in s.scenes]

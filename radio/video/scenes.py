@@ -104,18 +104,69 @@ def _parse_scene(d: dict, i: int) -> Scene:
                  timeline=timeline, short=bool(d.get("short")))
 
 
+def _shorten(text: str, n: int) -> str:
+    text = text.strip()
+    if len(text) <= n:
+        return text
+    cut = text[: n - 1].rsplit(" ", 1)[0].rstrip(" ,.;:")
+    return (cut or text[: n - 1]) + "…"
+
+
+def repair_scenes(raw: list) -> tuple[list, list[str]]:
+    """Corrige fallos menores de una escena sin descartar el guion completo.
+
+    El modelo a veces deja una escena sin narración, pone en una ``cifra`` un valor largo
+    (p. ej. "US$81 mil millones") o un gráfico mal formado. Antes eso tumbaba el video de la
+    semana entera; ahora la escena se degrada a ``tarjeta`` (texto en pantalla) o se elimina.
+    No toca cifras ni narración: el chequeo de cifras y el resto del esquema siguen igual.
+    """
+    out, notes = [], []
+    for i, d in enumerate(raw, 1):
+        if not isinstance(d, dict):
+            out.append(d)
+            continue
+        d = dict(d)
+        sid = str(d.get("id") or f"s{i}")
+        if not str(d.get("narration") or "").strip() and d.get("kind") != "cierre":
+            notes.append(f"{sid}: sin narración, se elimina")
+            continue
+        try:
+            _parse_scene(d, i)
+        except SceneError as exc:
+            kind = d.get("kind")
+            if kind in ("cifra", "porcentaje", "grafico", "linea"):
+                if kind in ("cifra", "porcentaje") and d.get("value") and str(d["value"]) not in str(d.get("on_screen") or ""):
+                    d["on_screen"] = f"{d['value']} · {d.get('on_screen') or ''}".strip(" ·")
+                d.update(kind="tarjeta", value=None, chart=None, timeline=None)
+                notes.append(f"{exc} → se muestra como tarjeta")
+        if len(str(d.get("on_screen") or "")) > MAX_ON_SCREEN:
+            d["on_screen"] = _shorten(str(d["on_screen"]), MAX_ON_SCREEN)
+            notes.append(f"{sid}: on_screen recortado")
+        if d.get("source") and len(str(d["source"])) > MAX_SOURCE:
+            d["source"] = _shorten(str(d["source"]), MAX_SOURCE)
+            notes.append(f"{sid}: source recortado")
+        out.append(d)
+    return out, notes
+
+
 def short_scenes(script: SceneScript) -> list[Scene]:
     """Escenas marcadas ``short`` (en orden) más el cierre, que siempre va."""
     return [s for s in script.scenes if s.short or s.kind == "cierre"]
 
 
-def parse_scene_script(raw: str) -> SceneScript:
+def parse_scene_script(raw: str, repair: bool = False, notes: list[str] | None = None) -> SceneScript:
+    """Valida el guion. Con ``repair=True`` corrige antes los fallos menores (ver repair_scenes)
+    y anota en ``notes`` lo corregido."""
     try:
         data = json.loads(_FENCE_RE.sub("", raw.strip()))
     except json.JSONDecodeError as exc:
         raise SceneError(f"JSON inválido: {exc}") from None
     if not isinstance(data, dict) or not isinstance(data.get("scenes"), list):
         raise SceneError("el JSON debe tener 'title' y una lista 'scenes'")
+    if repair:
+        data["scenes"], fixed = repair_scenes(data["scenes"])
+        if notes is not None:
+            notes.extend(fixed)
     scenes = [_parse_scene(d, i) for i, d in enumerate(data["scenes"], 1)]
     ids = [s.id for s in scenes]
     dup = sorted({i for i in ids if ids.count(i) > 1})

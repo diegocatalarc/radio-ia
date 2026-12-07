@@ -173,3 +173,27 @@ def test_overlong_labels_and_source_rejected():
     tl = [{"when": "a", "label": "l" * 61}, {"when": "b", "label": "c"}]
     err(script([scene(1, "linea", short=True, timeline=tl)] + BASE_TAIL), "timeline")
     err(script([scene(1, short=True, source="s" * 81)] + BASE_TAIL), "source")
+
+
+def test_repair_degrades_invalid_visuals_to_tarjeta():
+    sc = [scene(1, short=True), scene(2, "cifra", value="US$ 81 mil millones", on_screen="recaudó Anthropic"),
+          scene(3, "porcentaje", value="150"), scene(4, "grafico", chart=[{"label": "a", "value": 1}]),
+          scene(5, "linea", timeline=[{"when": "lunes", "label": "x"}]),
+          scene(6, on_screen="x" * 120, source="y" * 100), scene(7, "cierre", short=True)]
+    err(script(sc), "cifra")                      # sin reparar sigue siendo estricto
+    notes = []
+    s = parse_scene_script(script(sc), repair=True, notes=notes)
+    assert [x.kind for x in s.scenes[1:5]] == ["tarjeta"] * 4
+    assert s.scenes[1].on_screen.startswith("US$ 81 mil millones") and s.scenes[1].value is None
+    assert len(s.scenes[5].on_screen) <= 90 and len(s.scenes[5].source) <= 80
+    assert len(notes) == 6
+
+
+def test_repair_drops_scene_without_narration_but_not_the_closing():
+    sc = [scene(1, short=True), scene(2, narration=" "), scene(3), scene(4), scene(5), scene(6),
+          scene(7, "cierre", short=True)]
+    s = parse_scene_script(script(sc), repair=True)
+    assert [x.id for x in s.scenes] == ["s1", "s3", "s4", "s5", "s6", "s7"]
+    sc[-1]["narration"] = ""
+    with pytest.raises(SceneError, match="narration"):
+        parse_scene_script(script(sc), repair=True)

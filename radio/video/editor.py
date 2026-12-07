@@ -1,6 +1,7 @@
 """Editor: convierte el briefing del Director en un guion de escenas verificado."""
 from __future__ import annotations
 
+import logging
 import re
 from pathlib import Path
 
@@ -13,6 +14,10 @@ from radio.video.scenes import SceneError, SceneScript, parse_scene_script, scen
 
 PROMPT_PATH = Path(__file__).parent.parent / "prompts" / "editor_es.md"
 MAX_TOKENS = 12000
+ATTEMPTS = 3
+
+
+log = logging.getLogger(__name__)
 
 
 class EditorError(Exception):
@@ -74,11 +79,14 @@ def write_scenes(briefing: Briefing, week: list[DayRecord], client: Llm, model: 
                  previous: list[dict] | None = None) -> SceneScript:
     material = week_material(week)
     extra = problem = ""
-    for _ in range(2):
+    for _ in range(ATTEMPTS):
         reply = client.complete(_build_prompt(briefing, week, previous, extra), model=model,
                                 max_tokens=MAX_TOKENS)
         try:
-            script = parse_scene_script(reply.text or "")
+            fixed: list[str] = []
+            script = parse_scene_script(reply.text or "", repair=True, notes=fixed)
+            for note in fixed:
+                log.warning("escena corregida: %s", note)
         except SceneError as exc:
             problem = str(exc)
             extra = f"\n\nATENCIÓN: tu intento anterior no era válido: {problem}. Corrígelo."
