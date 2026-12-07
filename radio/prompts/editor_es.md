@@ -15,7 +15,7 @@ Reglas estrictas:
 - Entre 9 y 12 escenas de 10 a 14 segundos de voz cada una (30 a 40 palabras); narración total entre 600 y 900 palabras.
 - Tipos de escena (el visual es plano y didáctico, un solo mensaje por pantalla):
   "titular": una idea en "on_screen" (máximo 70 caracteres).
-  "cifra": un número grande en "value" y qué mide en "on_screen".
+  "cifra": un número grande en "value" y qué mide en "on_screen". "value" es corto (máximo 10 caracteres) y lleva al menos un dígito: "50", "2,5", "40%", "3 mil M". Nada de frases ni "dos mil millones" en palabras; la unidad y el contexto van en "on_screen".
   "porcentaje": un anillo; "value" es un número de 0 a 100 y "on_screen" qué mide.
   "linea": línea de tiempo de 2 a 4 hitos en "timeline": [{"when": "Día 0", "label": "..."}].
   "grafico": de 2 a 6 barras en "chart" ([{"label": "...", "value": 3}]) SOLO si las magnitudes son comparables y salen del material.
