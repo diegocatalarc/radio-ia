@@ -11,6 +11,7 @@ Reglas estrictas:
 - No repitas: cada escena aporta algo nuevo. Un hecho que se desarrolló durante varios días se cuenta una sola vez, con su evolución (en una escena "linea" o en una sola escena), no día por día. Sigue el "arc" de cada hilo del BRIEFING.
 - SEMANAS ANTERIORES ya se contaron: no repitas su tesis ni su encuadre; si el tema continúa, di solo lo nuevo y enlázalo con una frase breve de continuidad.
 - Texto para ser leído en voz alta: sin markdown ni listas.
+- TODA escena, también "cifra", "porcentaje", "linea", "grafico" y "cierre", lleva "narration" con texto hablado (30 a 40 palabras): el visual acompaña a la voz, nunca la reemplaza. Una "narration" vacía o null invalida el guion.
 - Entre 9 y 12 escenas de 10 a 14 segundos de voz cada una (30 a 40 palabras); narración total entre 600 y 900 palabras.
 - Tipos de escena (el visual es plano y didáctico, un solo mensaje por pantalla):
   "titular": una idea en "on_screen" (máximo 70 caracteres).
