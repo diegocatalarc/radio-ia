@@ -203,6 +203,15 @@ def test_openrouter_request_does_not_send_thinking():
     assert "thinking" not in json.loads(seen[0].content)
 
 
+@pytest.mark.parametrize("model,off", [("deepseek/deepseek-v4-pro-0813", True),
+                                       ("~deepseek/deepseek-flash-latest", True),
+                                       ("anthropic/claude-sonnet-5.5", False)])
+def test_openrouter_disables_reasoning_only_for_deepseek(model, off):
+    llm, seen = make(ok())
+    llm.complete("p", model=model, max_tokens=1)
+    assert json.loads(seen[0].content).get("reasoning") == ({"effort": "none"} if off else None)
+
+
 @pytest.mark.parametrize("finish", ["insufficient_system_resource", "aborted"])
 def test_deepseek_interrupted_generation_raises(finish):
     llm, _ = make_deepseek(ok(content="texto parcial", finish=finish))

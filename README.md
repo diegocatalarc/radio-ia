@@ -1,8 +1,7 @@
 # Radio IA
 
-El guion lo escribe DeepSeek (clave `DEEPSEEK_API_KEY`) y la voz sale de OpenRouter (clave
-`OPENROUTER_API_KEY`). Si prefieres **una sola clave**, pon `llm_provider = "openrouter"` (ver
-"Cambiar de proveedor").
+El guion (modelos de DeepSeek) y la voz salen de OpenRouter, con **una sola clave**:
+`OPENROUTER_API_KEY`. Para usar otro proveedor, ver "Cambiar de proveedor".
 
 Podcast privado y diario, en español, sobre inteligencia artificial y su impacto económico.
 Cada madrugada un flujo de GitHub Actions lee fuentes RSS, elige las historias nuevas, le pide a
@@ -91,12 +90,11 @@ Para probar el diseño sin gastar API: `cd video && npm ci && npm run render:sam
 1. **Crea un repositorio público** en GitHub (por ejemplo `radio-ia`) y sube este código a `main`.
 2. **Edita `config.toml`**: cambia `site_url` por `https://<tu-usuario>.github.io/<nombre-del-repo>`
    (sin barra final) y haz commit.
-3. **Añade los secretos** `DEEPSEEK_API_KEY` (guion; https://platform.deepseek.com/api_keys) y
-   `OPENROUTER_API_KEY` (voz; https://openrouter.ai/keys). Con la CLI de GitHub:
-   `gh secret set DEEPSEEK_API_KEY -R diegocatalarc/radio-ia` y
+3. **Añade el secreto** `OPENROUTER_API_KEY` (guion y voz; https://openrouter.ai/keys). Con la CLI
+   de GitHub:
    `gh secret set OPENROUTER_API_KEY -R diegocatalarc/radio-ia`
    (o en *Settings > Secrets and variables > Actions > New repository secret*). Solo si cambias de
-   proveedor (ver "Cambiar de proveedor") hacen falta `ANTHROPIC_API_KEY`, `OPENAI_API_KEY` o
+   proveedor (ver "Cambiar de proveedor") hacen falta `DEEPSEEK_API_KEY`, `ANTHROPIC_API_KEY`, `OPENAI_API_KEY` o
    `ELEVENLABS_API_KEY`; son opcionales.
 4. **Revisa los feeds antes de la primera noche**: ejecuta `python scripts/check_feeds.py` (con el
    proyecto instalado, `pip install -e .`). Para cada feed imprime si responde, cuántas entradas
@@ -128,9 +126,9 @@ Campos de `config.toml`:
 
 | Campo | Valor por defecto | Significado |
 | - | - | - |
-| `llm_provider` | `"deepseek"` | `"deepseek"`, `"openrouter"` o `"anthropic"` |
-| `model` | `deepseek-v4-pro` | modelo que **escribe el guion** (la tarea exigente); id del proveedor elegido |
-| `select_model` | `deepseek-flash` | modelo barato que **elige las historias** leyendo titulares; vacío = usa `model` |
+| `llm_provider` | `"openrouter"` | `"deepseek"`, `"openrouter"` o `"anthropic"` |
+| `model` | `deepseek/deepseek-v4-pro-0813` | modelo que **escribe el guion** (la tarea exigente); id del proveedor elegido |
+| `select_model` | `deepseek/deepseek-v4.1-flash-1214` | modelo barato que **elige las historias** leyendo titulares; vacío = usa `model` |
 | `tts_provider` | `"openrouter"` | `"openrouter"`, `"openai"` o `"elevenlabs"` |
 | `tts_model` | `""` | modelo de voz de OpenRouter (vacío = `microsoft/mai-voice-2.1-flash`) |
 | `tts_voice` | `""` | voz; vacío = `es-MX-Valeria:MAI-Voice-2.1-Flash` con el modelo por defecto |
@@ -139,8 +137,10 @@ Un `llm_provider` o `tts_provider` desconocido se rechaza al arrancar con un men
 
 ### Cambiar de proveedor
 
-- **Todo con OpenRouter (una sola clave)**: `llm_provider = "openrouter"`, `model = "anthropic/claude-sonnet-5.5"`
-  (u otro id de OpenRouter, p. ej. `deepseek/deepseek-v4-pro`) y `select_model` igual o vacío.
+- **Otro modelo en OpenRouter**: `model = "anthropic/claude-sonnet-5.5"` (u otro id de OpenRouter) y
+  `select_model` igual o vacío.
+- **Volver a DeepSeek directo**: `llm_provider = "deepseek"`, `model = "deepseek-v4-pro"`,
+  `select_model = "deepseek-flash"` y saldo en la cuenta de DeepSeek (`DEEPSEEK_API_KEY`).
 - **LLM directo con Anthropic**: `llm_provider = "anthropic"`, `model = "claude-sonnet-5-5"`, instala el
   extra (`pip install '.[anthropic]'`; en el flujo cambia `pip install .` por `pip install '.[anthropic]'`)
   y define el secreto `ANTHROPIC_API_KEY`.
@@ -176,6 +176,9 @@ oído. Cuando decidas, ajusta `tts_model` y `tts_voice` en `config.toml`.
 > reintenta hasta 2 veces (0,5 s y 2 s) ante 408, 429, 5xx y errores de red.
 
 ### Costes
+
+Es prepago: sin saldo no hay episodio. `.github/workflows/saldo.yml` falla (y GitHub te avisa por
+correo) los lunes y jueves si a la cuenta de OpenRouter le quedan menos de 2 USD.
 
 Verificado en el listado de modelos de OpenRouter (10-nov-2026): `anthropic/claude-sonnet-5.5`
 cuesta 2 USD por millón de tokens de entrada y 10 USD por millón de salida, con 1.000.000 de tokens de

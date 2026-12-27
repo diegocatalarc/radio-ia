@@ -86,8 +86,8 @@ gh workflow run "Video semanal" --repo diegocatalarc/radio-ia -f force=true
 
 ## Claves (secrets de GitHub)
 
-`DEEPSEEK_API_KEY` (guion y video) y `OPENROUTER_API_KEY` (voz). Con `llm_provider = "openrouter"`
-basta una sola clave.
+`OPENROUTER_API_KEY` (guion, video y voz). `DEEPSEEK_API_KEY` solo hace falta con
+`llm_provider = "deepseek"`.
 
 ## Desarrollo local
 

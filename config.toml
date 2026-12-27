@@ -6,13 +6,16 @@ timezone = "America/Santiago"
 publish_hour = 2
 # Proveedor del LLM: "deepseek" (API directa, usa DEEPSEEK_API_KEY), "openrouter" (OPENROUTER_API_KEY)
 # o "anthropic" (ANTHROPIC_API_KEY, requiere: pip install '.[anthropic]').
-llm_provider = "deepseek"
+llm_provider = "openrouter"
 # `model` escribe el guion (la tarea exigente: no inventar cifras, citar fuentes); `select_model`
 # elige las historias leyendo solo titulares (tarea simple, llamada barata). Vacío = usa `model`.
 # DeepSeek: "deepseek-v4-pro" (el más capaz) y "deepseek-flash" (el más barato).
-# OpenRouter: ids como "anthropic/claude-sonnet-5.5"; Anthropic: "claude-sonnet-5-5".
-model = "deepseek-v4-pro"
-select_model = "deepseek-flash"
+# OpenRouter: ids como "deepseek/deepseek-v4-pro-0813" o "anthropic/claude-sonnet-5.5";
+# Anthropic: "claude-sonnet-5-5".
+# Los dos de abajo son las mismas versiones que sirve la API directa de DeepSeek (dic-2026). Ojo:
+# en OpenRouter "deepseek/deepseek-v4-pro" a secas es una versión anterior (abril).
+model = "deepseek/deepseek-v4-pro-0813"
+select_model = "deepseek/deepseek-v4.1-flash-1214"
 # Modelo del video semanal (Director y Editor). Vacío = usa `model`.
 weekly_model = ""
 max_stories = 6

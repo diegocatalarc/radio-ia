@@ -58,6 +58,9 @@ class _ChatCompletionsLlm:
     url = ""
     extra_body: dict = {}
 
+    def _extra(self, model: str) -> dict:
+        return self.extra_body
+
     def __init__(self, api_key: str, client: httpx.Client | None = None,
                  sleep: Callable[[float], None] = time.sleep):
         self.api_key = api_key
@@ -73,7 +76,7 @@ class _ChatCompletionsLlm:
                 self.client, self.url, sleep=self.sleep,
                 headers={"Authorization": f"Bearer {self.api_key}"},
                 json={"model": model, "messages": [{"role": "user", "content": prompt}],
-                      "max_tokens": max_tokens, **self.extra_body})
+                      "max_tokens": max_tokens, **self._extra(model)})
         except httpx.HTTPError as exc:
             raise LlmError(f"{self.name}: fallo de red ({type(exc).__name__})") from None
         try:
@@ -107,8 +110,16 @@ class _ChatCompletionsLlm:
 
 
 class OpenRouterLlm(_ChatCompletionsLlm):
+    """OpenRouter. A los modelos de DeepSeek se les desactiva el razonamiento por el mismo motivo
+    que en ``DeepSeekLlm`` (viene activado y consumiría ``max_tokens``). A los demás no se les
+    envía nada: algunos modelos no permiten apagarlo."""
     name = "OpenRouter"
     url = OPENROUTER_URL
+
+    def _extra(self, model: str) -> dict:
+        if model.lstrip("~").startswith("deepseek/"):
+            return {"reasoning": {"effort": "none"}}
+        return {}
 
 
 class DeepSeekLlm(_ChatCompletionsLlm):

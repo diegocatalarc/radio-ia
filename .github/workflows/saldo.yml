@@ -1,0 +1,33 @@
+name: Aviso de saldo bajo
+
+# Falla (y GitHub te manda el correo de "run failed") si a la cuenta de OpenRouter le queda poco
+# saldo. No toca la publicación: el episodio del día sigue su propio flujo.
+on:
+  schedule:
+    - cron: "43 11 * * 1,4"   # lunes y jueves 11:43 UTC
+  workflow_dispatch:
+
+permissions: {}
+
+env:
+  MINIMO_USD: "2"
+
+jobs:
+  saldo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Consultar saldo
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: |
+          set -euo pipefail
+          saldo=$(curl -sS --fail --retry 3 --max-time 30 https://openrouter.ai/api/v1/credits \
+            -H "Authorization: Bearer $OPENROUTER_API_KEY" \
+            | jq -er '.data | .total_credits - .total_usage')
+          # El registro es público: se informa solo si está por debajo del mínimo, no la cifra.
+          if jq -en --argjson s "$saldo" --argjson m "$MINIMO_USD" '$s < $m' >/dev/null; then
+            echo "::error title=Saldo bajo en OpenRouter::Quedan menos de $MINIMO_USD USD. Recarga en https://openrouter.ai/credits"
+            exit 1
+          fi
+          echo "Saldo suficiente (mínimo: $MINIMO_USD USD)."
