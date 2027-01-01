@@ -1,6 +1,13 @@
+import json
 import re
 
-from radio.tts import split_text, synthesize
+import httpx
+import pytest
+
+from radio.config import Config
+from radio.tts import (ElevenLabsTts, OpenAITts, OpenRouterTts, TtsError,
+                       provider_from_config, split_text, synthesize,
+                       OPENROUTER_DEFAULT_MODEL, OPENROUTER_DEFAULT_VOICE)
 
 
 def _normalize(text: str) -> str:
@@ -57,15 +64,6 @@ def test_synthesize_concatenates_chunks_in_order():
 
 
 # --- adaptadores de proveedor (sin red: transporte httpx falso) ---
-import json
-
-import httpx
-import pytest
-
-from radio.config import Config
-from radio.tts import (ElevenLabsTts, OpenAITts, OpenRouterTts, TtsError,
-                       provider_from_config, OPENROUTER_DEFAULT_MODEL, OPENROUTER_DEFAULT_VOICE)
-
 OPENAI_INSTRUCTIONS = ("Habla en español latinoamericano neutro, con tono natural, cálido y claro "
                        "de radio matutina; ritmo pausado")
 

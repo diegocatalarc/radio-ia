@@ -24,8 +24,17 @@ jobs:
           cache: pip
           cache-dependency-path: pyproject.toml
 
-      - name: Instalar el proyecto
-        run: pip install .
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: video/package-lock.json
 
-      - name: Correr los tests
-        run: python -m pytest -q
+      - name: Instalar el proyecto
+        run: pip install ".[dev]"
+
+      - name: Instalar las dependencias del video
+        run: npm --prefix video ci --no-audit --no-fund
+
+      - name: Verificar (lint, tests y tipos)
+        run: scripts/check.sh

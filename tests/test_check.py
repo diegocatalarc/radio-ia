@@ -99,7 +99,7 @@ def test_correct_cli_rejects_empty(tmp_path):
 
 def test_main_prune_also_prunes_old_day_records(tmp_path, monkeypatch, capsys):
     from datetime import date
-    from radio.archive import ArchivedStory, DayRecord, save_day
+    from radio.archive import DayRecord, save_day
     from radio.check import main
     site = tmp_path / "site"
     site.mkdir()

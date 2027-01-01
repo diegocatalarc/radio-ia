@@ -32,8 +32,8 @@ def week_label(days: list[date]) -> str:
 def _scene_props(s: Scene, audio: SceneAudio) -> dict:
     return {
         "id": s.id, "kind": s.kind, "onScreen": s.on_screen, "value": s.value,
-        "chart": [{"label": l, "value": v} for l, v in s.chart] if s.chart else None,
-        "timeline": [{"when": w, "label": l} for w, l in s.timeline] if s.timeline else None,
+        "chart": [{"label": label, "value": v} for label, v in s.chart] if s.chart else None,
+        "timeline": [{"when": w, "label": label} for w, label in s.timeline] if s.timeline else None,
         "source": s.source, "audio": f"audio/{s.id}.mp3",
         "durationFrames": math.ceil((audio.duration_s + TAIL_S) * FPS),
     }
