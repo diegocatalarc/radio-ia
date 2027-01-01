@@ -236,4 +236,5 @@ historias por episodio) o `pool_size` (candidatas que ve Claude) si quieres camb
 - Ejecución manual: *Actions > Episodio diario > Run workflow*. Si ya hay episodio de hoy, se
   regenera y reemplaza al anterior.
 - `gh-pages` no necesita mantenimiento: su historial se aplasta a un commit cada noche.
-- Pruebas: `.venv/bin/python -m pytest`.
+- Verificación (lint, tests y tipos del video): `scripts/check.sh`. La primera vez, instala con
+  `.venv/bin/python -m pip install -e ".[dev]"` y `cd video && npm ci`.

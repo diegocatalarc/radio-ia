@@ -6,9 +6,6 @@ from zoneinfo import ZoneInfo
 
 from radio.config import Config
 from radio.llm import LlmReply
-from radio.feed import Episode
-import pytest
-
 from radio.run import Deps, estimate_mp3_duration_s, main, run
 from radio.state import State
 

@@ -1,8 +1,6 @@
 import json
 from datetime import date, datetime, timezone
 
-import pytest
-
 from radio.archive import ArchivedStory, DayRecord, save_day
 from radio.config import Config
 from radio.llm import LlmReply
