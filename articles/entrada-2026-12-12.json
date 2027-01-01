@@ -1,0 +1,19 @@
+{
+  "day": "2026-12-12",
+  "title": "La desaceleración de ingresos de OpenAI agita las expectativas sobre el negocio de la IA",
+  "lede": "OpenAI no cumplió la mayoría de sus objetivos de ingresos en noviembre, con un crecimiento mucho más lento que en verano, según The Wall Street Journal. La empresa confía en que su nuevo modelo, GPT 6.3 Astra, reactive la demanda.",
+  "body": [
+    "Según una información de The Wall Street Journal recogida por TechCrunch, OpenAI no alcanzó la mayoría de sus objetivos de ingresos durante el mes de noviembre. El crecimiento se ha ralentizado de forma significativa respecto al verano y principios del otoño. Las ventas del producto empresarial de OpenAI se quedaron un 42% por debajo de la meta de ingresos fijada por la propia compañía. Las suscripciones de consumo tampoco llegaron a los objetivos previstos, y la empresa tuvo dificultades para aumentar el gasto de los grandes anunciantes.",
+    "El informe del Wall Street Journal señala que las ventas totales a clientes corporativos solo crecieron un 1% intermensual, mientras que el negocio de consumo avanzó un 6%. Además, el gasto de clientes clave como GitHub, Jane Street y OpenRouter ha caído de forma pronunciada. Estos datos llegan después de que el mismo medio publicara que los ingresos anualizados de OpenAI rondaban los 50 mil millones de dólares a finales de noviembre, lo que sugiere que el crecimiento se habría estancado durante los últimos meses.",
+    "Las posibles causas de esta desaceleración, apuntadas por TechCrunch a partir del relato del Wall Street Journal, incluyen los recortes de precios introducidos a principios de año y un lanzamiento poco entusiasta de GPT 6.2. El propio consejero delegado de OpenAI, Sam Altman, reconoció que hubo aspectos de ese modelo que no gustaron a los usuarios. Ahora la compañía espera que el recién lanzado GPT 6.3 Astra permita invertir la tendencia.",
+    "Nuestra lectura es que esta noticia importa económicamente porque OpenAI se ha convertido en una referencia de cuánto dinero real puede generar la inteligencia artificial generativa más allá del entusiasmo mediático. Si una de las empresas más avanzadas del sector ve cómo sus ingresos corporativos apenas se mueven de un mes a otro, y cómo clientes sofisticados reducen su gasto, el mercado puede empezar a cuestionar la velocidad de adopción empresarial y la disposición a pagar por modelos cada vez más caros de operar y vender. La brecha entre expectativas de ingresos y resultados sugiere que el ciclo de monetización de la IA no es lineal: depende de ciclos de producto, de precios y de la utilidad percibida por cada nueva versión.",
+    "Queda abierto si GPT 6.3 Astra logrará corregir esta trayectoria o si, por el contrario, la desaceleración refleja un problema estructural de demanda. Tampoco se sabe si los recortes de precios anunciados compensan el menor crecimiento por cliente con un mayor volumen de adopción, ni si la caída del gasto de grandes cuentas como GitHub o Jane Street responde a una reevaluación estratégica del uso de modelos de OpenAI o a una migración hacia alternativas. La evolución de los ingresos anualizados en los próximos meses será la señal más clara para distinguir un bache puntual de un cambio de ritmo en la economía de la IA."
+  ],
+  "sources": [
+    {
+      "title": "OpenAI reportedly sees major revenue slowdown",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/12/openai-reportedly-sees-major-revenue-slowdown/"
+    }
+  ]
+}

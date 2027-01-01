@@ -1,0 +1,32 @@
+{
+  "day": "2026-12-27",
+  "title": "La desconexión entre la promesa económica de la IA y una opinión pública occidental que exige frenar su desarrollo",
+  "lede": "Una encuesta transatlántica revela que europeos occidentales y estadounidenses desconfían mayoritariamente de las empresas de inteligencia artificial y piden más regulación y un ritmo más lento. El malestar ciudadano coincide con un año marcado por las salidas de investigadores de seguridad de los grandes laboratorios y con crecientes dudas sobre la sostenibilidad económica del auge inversor.",
+  "body": [
+    "La opinión pública occidental se ha instalado en el escepticismo frente a la inteligencia artificial. Según una encuesta de YouGov realizada en diciembre en Dinamarca, Francia, Alemania, Italia, el Reino Unido y Estados Unidos, y publicada por The Guardian, el pesimismo sobre el impacto de la tecnología en la sociedad supera al optimismo por aproximadamente dos a uno. Entre el 39% y el 53% de los encuestados expresó una perspectiva pesimista, mientras que solo entre el 17% y el 24% se declaró optimista.",
+    "Esa desconfianza se dirige sobre todo hacia quienes construyen la tecnología. Mayorías de entre el 62% y el 80% en los seis países tienen poca o ninguna confianza en que las empresas de IA desarrollen sus sistemas de forma responsable. La encuesta también muestra un respaldo amplio a una intervención más estricta: entre el 49% en Francia y el 71% en el Reino Unido considera que las compañías enfrentan muy poca regulación, frente a porcentajes de entre el 3% y el 11% que piensan que ya hay demasiada. El apoyo a normas más duras cruza las divisiones partidistas, incluso entre demócratas y republicanos en Estados Unidos.",
+    "El hallazgo más relevante para la economía es que la demanda de prudencia no es marginal ni se limita a quienes no usan la IA. Según The Guardian, incluso los usuarios frecuentes, aunque más optimistas que el resto, favorecen una regulación más estricta y un ritmo de avance más lento. En todos los países encuestados, la opción más popular fue desacelerar el desarrollo permitiendo que continúe, con respaldos de entre el 54% y el 61%. La oposición directa a la velocidad actual fue especialmente marcada en Dinamarca, el Reino Unido y Estados Unidos.",
+    "Nuestra lectura es que esta actitud pública introduce un coste político creciente para un sector que ha sostenido buena parte de la resiliencia económica global. Si la ciudadanía percibe que los beneficios prometidos no se materializan con la rapidez prometida, y al mismo tiempo interioriza los riesgos como creíbles, los gobiernos tendrán menos incentivos para mantener políticas permisivas y más presión para endurecer la supervisión. Eso puede traducirse en exigencias de transparencia, límites de cómputo o periodos de espera que alteren los calendarios de inversión y despliegue de los laboratorios.",
+    "La encuesta de YouGov encaja con un año en el que la seguridad se ha convertido en un asunto político y laboral concreto. Según TechCrunch, desde febrero al menos 16 investigadores e ingenieros han dejado o han sido apartados de algunos de los puestos más codiciados del sector, en una tendencia que describe como pace-quitting: abandonos motivados por la sensación de que la tecnología avanza más rápido que la capacidad humana para controlarla. Algunos de esos profesionales se han ido a organizaciones independientes de evaluación, como METR, o a impulsar legislación que imponga topes de cómputo, periodos de espera y pruebas obligatorias de seguridad.",
+    "El contexto económico precisa aún más el alcance de este malestar. The Guardian, en un análisis sobre las amenazas para la economía global en 2027, recuerda que el auge inversor en IA sostuvo a la economía mundial en 2026, pero advierte que la burbuja ya ha empezado a desinflarse. El Nasdaq alcanzó su máximo en octubre y desde entonces ha registrado una caída irregular. Algunos analistas creen que la corrección podría continuar, con efectos sobre el comercio global y sobre economías exportadoras de tecnología como Corea del Sur y Taiwán.",
+    "Nuestra interpretación es que la combinación de desconfianza pública, salidas de talento en seguridad y dudas sobre la valoración de los activos tecnológicos apunta a un cambio de régimen. Hasta ahora, el relato dominante vinculaba inteligencia artificial con productividad y crecimiento; ese relato no ha desaparecido, pero compite con otro que asocia la tecnología a riesgos existenciales y a beneficios económicos que la ciudadanía no cree que vayan a materializarse. La encuesta de YouGov muestra que la promesa de avances médicos o económicos es reconocida como posibilidad teórica, pero los escépticos superan a quienes creen que esos resultados sean probables. La confianza en beneficios políticos es prácticamente inexistente: solo entre el 4% y el 12% piensa que la IA sea siquiera bastante probable que refuerce la libertad y la democracia.",
+    "Lo que queda abierto es cómo responderán los gobiernos y las propias empresas. La encuesta muestra un pluralidad a favor de buscar acuerdos internacionales de seguridad incluso con estados no democráticos, pero no resuelve qué hacer si esas potencias rivales se niegan a firmar. Tampoco está claro si la presión regulatoria se traducirá en normas efectivas o en medidas simbólicas. En el plano económico, persiste la incógnita de si la corrección de los precios de los activos tecnológicos será gradual o abrupta, y si el gasto público y privado mantendrá el ritmo de inversión necesario para que las promesas de productividad se cumplan. Por ahora, el mensaje de la calle es inequívoco: desacelerar."
+  ],
+  "sources": [
+    {
+      "title": "Western public opinion towards AI defined by distrust, survey finds",
+      "source": "The Guardian",
+      "url": "https://www.theguardian.com/technology/2026/dec/26/western-public-opinion-towards-ai-defined-by-distrust-survey-finds"
+    },
+    {
+      "title": "2026 was the year AI pace-quitting became a thing",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/25/2026-was-the-year-ai-pace-quitting-became-a-thing/"
+    },
+    {
+      "title": "From AI crash to El Niño: five threats to the global economy in 2027",
+      "source": "The Guardian",
+      "url": "https://www.theguardian.com/business/2026/dec/26/ai-crash-el-nino-threats-global-economy-2027"
+    }
+  ]
+}
